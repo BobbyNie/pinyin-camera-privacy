@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>拼音相机 2.2 - 阅读辅助、选词听写与智能选区</title>
-    <meta name="description" content="拼音相机 2.2 版本新增阅读辅助、选词听写，并优化相册与直接拍照后的课文区域识别。">
+    <title>拼音相机：课文一拍，拼音就在字上方</title>
+    <meta name="description" content="拍摄或导入课文，自动在汉字上方标注拼音。支持朗读和选词听写，课文图片在设备本地处理。">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,9 +31,9 @@
                 <div class="section-inner hero-grid">
                     <div class="hero-copy">
                         <span class="eyebrow"><strong>版本 2.2</strong> 阅读辅助、听写练习与选区优化</span>
-                        <h1>拍照识字，自动标注拼音</h1>
-                        <p class="hero-lead">新增阅读辅助与选词听写，并把相册导入、直接拍照后的课文区域识别做得更稳、更好调。</p>
-                        <p class="hero-summary">拼音相机会在设备本地完成图片识别、拼音标注与听写准备流程，适合课文阅读、词语复习和课后练习。</p>
+                        <h1>课文一拍，拼音就在字上方</h1>
+                        <p class="hero-lead">孩子遇到不认识的字，拍下课文就能对着拼音读。还可以听朗读，选几个词练听写。</p>
+                        <p class="hero-summary">也可以从相册导入课文。图片识别和拼音标注在设备本地完成，不会上传课文图片。</p>
                         <div class="badge-row">
                             <span class="badge">完全离线</span>
                             <span class="badge">自动拼音</span>
@@ -42,16 +42,16 @@
                             <span class="badge">相册/拍照智能选区</span>
                         </div>
                         <div class="hero-actions">
-                            <a class="button" href="#highlights">查看 2.2 更新重点</a>
-                            <a class="button-secondary" href="support.html">查看技术支持</a>
+                            <a class="button" href="https://apps.apple.com/app/apple-store/id6766483875?pt=128866986&amp;ct=pinyin_web_202612&amp;mt=8">前往 App Store 下载</a>
+                            <a class="button-secondary" href="#workflow">查看功能与示例</a>
                         </div>
-                        <p class="hero-note">App Store 审核通过后，可通过 App Store 链接或二维码下载。</p>
+                        <p class="hero-note">适用于 iPhone 和 iPad。购买与下载需联网。</p>
                     </div>
 
                     <div class="hero-visual">
                         <figure class="visual-card">
-                            <img src="images/iphone-subject-selection.jpg" alt="相册或拍照后的课文区域选择界面">
-                            <figcaption>相册导入或直接拍照后，先自动分析课文主体，再给出可微调的识别区域。</figcaption>
+                            <img src="images/iphone-reading-overlay.jpg" alt="课文放大阅读示例：拼音标在汉字上方">
+                            <figcaption>识别后，拼音就在对应汉字上方。还可打开阅读浮窗，看得更清楚。</figcaption>
                         </figure>
                         <figure class="visual-card">
                             <img src="images/iphone-dictation-selection.jpg" alt="OCR 结果页中的选词听写界面">
@@ -212,10 +212,10 @@
                     </article>
 
                     <article class="qr-card">
-                        <img src="images/qr.png" alt="拼音相机 App Store 下载二维码">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmAQAAAADnvwB3AAACoklEQVR42u2aMa7jSAxEXw8F/LB1gz1K+2Yf/2b0Uf4BFqBCAxRqA8qeyXaATXYId2AYEhOCZFWxWkP8+zl/8DvnHfWOekf996gxxhg3uI+dc9w4bufOBtsxxhhbixxNUjB29H2zYOxYkABL0p9fRyRZYLEApptk9URSLFgmZZ+OXgkct+SerLO6tNfU5nRYOb+ADUzeBXOQVG2ZLFj27E+LpVj1tkGvnmOMnY/AAsACjhuwcR9j9KhjHcBimdzkrwrWyS69CssC5vU/p5KV0CTHgOlPQnQFJs/pOWXyHjlKqgSZLgmWgpyiUY5Mz+nF+yY3SXKTW6ycTebxRRmSFMsCxTIpQXLrMo8m51lKWFffBtYlx5yuWDlVqjWnFKue1IS2qOMyebKSpSg2qaw9u2jys9ZG+AiYznF7jM+xU5o8m+jVn1TIdJMnPxmzyTzCxftU03L9Rqm7JtxRgFPizYKcrqA0QBdcVbIkFcIUaygWTTDn4o6cSni6HG7BBbCx1AJXN/j4Hh/X4r+SxfSNdS2PLXC1QLW0jUVRpNtFlOrRqwr0tOZesryyVoe9ozTAOv/SYyenn/v9sZPHSEi4lECH/fFVMq+1kSf7q82OHOR0k1dGiqWg5rEWriY5cpFFaTmml2fexs9hKqdbLKZTeuBZyjY6p+R3OY2XMgfJyzm3Pr6cfvFU/Wl6LLr4ORfvx7IgWbzWxpdI6OKT1wVHOauFQtZEr3LdopbLUQtjrBrGQqFOdwE1gCZnyuLSANbhvuMHwDE2OHcSzvGZ8Nhhfp1jwL3H9wB1LIC79AX3j0DfnyZ/7F08q8DKaax7nFi1WyW0wJwNYIoDwL53+3vY/OL4zANmbLBlhzoWrv4q5ACmP/eRP72O4/1N4DvqHfW/ifoH7RfwdGWi/SQAAAAASUVORK5CYII=" alt="拼音相机 App Store 下载二维码">
                         <div>
                             <h3>下载二维码</h3>
-                            <p>二维码对应 App Store 下载链接。审核通过后，可直接扫码安装。</p>
+                            <p>用 iPhone 或 iPad 扫码打开 App Store。</p>
                         </div>
                     </article>
                 </div>
