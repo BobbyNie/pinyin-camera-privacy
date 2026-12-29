@@ -1,375 +1,234 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-page-lang="cn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>拼音相机 - 智能识字助手</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-            line-height: 1.6;
-            color: #1d1d1f;
-            background: #fff;
-        }
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 60px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: float 20s linear infinite;
-        }
-        @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-        }
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-            padding: 8px 20px;
-            border-radius: 20px;
-            color: white;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        .hero h1 {
-            font-size: clamp(36px, 8vw, 64px);
-            font-weight: 700;
-            color: white;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
-        }
-        .hero-tagline {
-            font-size: clamp(18px, 4vw, 24px);
-            color: rgba(255,255,255,0.9);
-            margin-bottom: 40px;
-        }
-        .hero-image {
-            max-width: 600px;
-            margin: 0 auto;
-            animation: floatDevice 3s ease-in-out infinite;
-        }
-        @keyframes floatDevice {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            border-radius: 30px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-        }
-        .cta-button {
-            display: inline-block;
-            background: white;
-            color: #667eea;
-            padding: 16px 40px;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: 600;
-            text-decoration: none;
-            margin-top: 30px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
-        .features {
-            padding: 80px 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 50px;
-        }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-        .feature-card {
-            background: #f8f9fa;
-            padding: 30px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-        .feature-icon {
-            font-size: 48px;
-            margin-bottom: 15px;
-        }
-        .feature-card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
-        .feature-card p {
-            color: #6e6e73;
-            font-size: 15px;
-        }
-        .screenshots {
-            padding: 80px 20px;
-            background: #f8f9fa;
-        }
-        .screenshots-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        .screenshot-item {
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .screenshot-item img {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-        }
-        .how-it-works {
-            padding: 80px 20px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .steps {
-            display: grid;
-            gap: 30px;
-        }
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-        }
-        .step-number {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        .step-content h3 {
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-        .step-content p {
-            color: #6e6e73;
-        }
-        .privacy-section {
-            padding: 60px 20px;
-            background: #f8f9fa;
-            text-align: center;
-        }
-        .privacy-box {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-        }
-        .privacy-box h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-        }
-        .privacy-box p {
-            color: #6e6e73;
-            margin-bottom: 10px;
-        }
-        .privacy-box .highlight {
-            color: #667eea;
-            font-weight: 600;
-        }
-        .footer {
-            padding: 40px 20px;
-            text-align: center;
-            background: #1d1d1f;
-            color: rgba(255,255,255,0.7);
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .footer-links a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .footer-links a:hover {
-            color: white;
-        }
-        .lang-switch {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-        }
-        .lang-switch a {
-            background: rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-            padding: 10px 20px;
-            border-radius: 20px;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            transition: all 0.3s ease;
-        }
-        .lang-switch a:hover {
-            background: rgba(255,255,255,0.3);
-        }
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-            .screenshots-container {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-itunes-app" content="app-id=6766483875" />
+  <title>拼音相机 Pinyin Camera — 一拍课本自动标拼音・全文朗读・选词听写</title>
+  <meta name="description" content="完全离线、零广告的 iOS 拍照标拼音与语文听写神器。拍一下小学课本、无注音桥梁书或作业，自动在汉字上方标注拼音，智能修正多音字，支持全文朗读与滑动选词听写，买断制支持 6 人家人共享。" />
+  <link rel="canonical" href="https://bobbynie.github.io/pinyin-camera-privacy/marketing.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://bobbynie.github.io/pinyin-camera-privacy/marketing.html" />
+  <link rel="alternate" hreflang="zh-HK" href="https://bobbynie.github.io/pinyin-camera-privacy/marketing-hk.html" />
+  <link rel="alternate" hreflang="en" href="https://bobbynie.github.io/pinyin-camera-privacy/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://bobbynie.github.io/pinyin-camera-privacy/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="拼音相机 Pinyin Camera" />
+  <meta property="og:title" content="拼音相机 — 一拍课本自动标拼音・全文朗读・选词听写" />
+  <meta property="og:description" content="小学语文自主阅读＆家长报听写减负神器！完全离线零广告，支持简繁识别与多音字修正，¥8 一次买断・支持 6 人家人共享。" />
+  <meta property="og:url" content="https://bobbynie.github.io/pinyin-camera-privacy/marketing.html" />
+  <meta property="og:image" content="https://bobbynie.github.io/pinyin-camera-privacy/images/og-banner.jpg" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="拼音相机 — 一拍课本自动标拼音・全文朗读・选词听写" />
+  <meta name="twitter:description" content="完全离线、零广告的 iOS 拍照标拼音与语文听写工具，买断制无订阅，支持 6 人家人共享。" />
+  <meta name="twitter:image" content="https://bobbynie.github.io/pinyin-camera-privacy/images/og-banner.jpg" />
+
+  <link rel="stylesheet" href="promo.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "拼音相机 (Pinyin Camera)",
+    "operatingSystem": "iOS, iPadOS",
+    "applicationCategory": "EducationApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "8.00",
+      "priceCurrency": "CNY"
+    },
+    "url": "https://apps.apple.com/cn/app/pinyin-camera/id6766483875",
+    "image": "https://bobbynie.github.io/pinyin-camera-privacy/images/og-banner.jpg",
+    "description": "完全离线、零广告的拍照标拼音、全文朗读与选词听写 iOS 学习工具，支持简体与繁体中文。"
+  }
+  </script>
 </head>
 <body>
-    <div class="lang-switch">
-        <a href="marketing-hk.html">繁體中文</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">拼</span>
+        <span>
+          <span class="brand-name">拼音相机 · Pinyin Camera</span>
+          <span class="brand-sub" style="display:block">iPhone &amp; iPad · v2.2</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <nav class="lang-switcher" aria-label="语言切换">
+          <a href="marketing-hk.html">繁體中文</a>
+          <a href="marketing.html" class="active">简体中文</a>
+          <a href="en.html">English</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/apple-store/id6766483875?pt=128866986&amp;ct=pinyin_web_202612&amp;mt=8">App Store 下载</a>
+      </div>
     </div>
+  </header>
 
+  <main class="container">
     <section class="hero">
-        <div class="hero-content">
-            <span class="hero-badge">📚 专为中文学习设计</span>
-            <h1>拼音相机</h1>
-            <p class="hero-tagline">拍照识字，轻松标注拼音</p>
-            <div class="hero-image">
-                <img src="images/ipad-guide.png" alt="拼音相机应用界面">
-            </div>
-            <a href="https://apps.apple.com/app/id6766483875" class="cta-button">立即下载</a>
-        </div>
+      <div class="pill-strip">
+        <span>100% 离线不联网</span>
+        <span>·</span>
+        <span>零广告无订阅</span>
+        <span>·</span>
+        <span>¥8 买断＋6人家人共享</span>
+      </div>
+      <h1>一拍课本自动标拼音<br />全文朗读・选词听写一步到位</h1>
+      <p class="hero-lead">
+        孩子刚过渡到无注音桥梁书总问“这个字怎么读”？晚上辅导语文还要一句句报听写？对准课本或绘本一拍，即刻标注彩色拼音、智能修正多音字，点按放大朗读并滑动生成听写单。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6766483875?pt=128866986&amp;ct=pinyin_web_202612&amp;mt=8">前往 App Store 下载（¥8 买断）</a>
+        <a class="btn btn-secondary" href="#interactive-demo">免下载先试玩互动演示 ↓</a>
+      </div>
+      <p class="hero-note">支持 iOS 17 / iPadOS 17 及以上 · 简繁中文通用 · 绝不收集任何照片与隐私数据</p>
     </section>
 
-    <section class="features">
-        <h2 class="section-title">核心功能</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">📸</div>
-                <h3>拍照识别</h3>
-                <p>直接拍摄课本或文件，智能识别文字内容</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔤</div>
-                <h3>拼音标注</h3>
-                <p>自动为识别的文字添加准确拼音标注</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">💾</div>
-                <h3>保存导出</h3>
-                <p>一键保存到相册，方便随时查看学习</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📱</div>
-                <h3>相册导入</h3>
-                <p>支持从相册选择图片进行识别处理</p>
-            </div>
+    <section class="block" id="interactive-demo">
+      <div class="demo-card">
+        <div class="demo-top">
+          <div>
+            <div class="demo-title">在线互动演示：体验「一拍标拼音＋朗读＋选词听写」</div>
+            <div class="demo-sub">切换课文范例，点击词语可浮窗放大朗读，勾选词语一键自动报听写</div>
+          </div>
+          <div class="sample-tabs">
+            <button type="button" class="sample-tab" id="sample-tab-0" onclick="PinyinDemo.selectSample(0)"></button>
+            <button type="button" class="sample-tab" id="sample-tab-1" onclick="PinyinDemo.selectSample(1)"></button>
+            <button type="button" class="sample-tab" id="sample-tab-2" onclick="PinyinDemo.selectSample(2)"></button>
+          </div>
         </div>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <button type="button" class="btn btn-primary btn-sm" onclick="PinyinDemo.triggerScan()">模拟一拍标拼音</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="PinyinDemo.readFullPassage()">🔊 全文顺序朗读</button>
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-pinyin" checked onchange="PinyinDemo.renderPassage()" />
+              显示彩色拼音
+            </label>
+          </div>
+          <div class="legend"><span class="dot-amber"></span>橘点＝多音字已智能修正</div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="book-surface">
+            <div id="scan-beam" class="scan-beam"></div>
+            <div class="book-meta">
+              <strong id="passage-meta"></strong>
+              <span>点击词语＝放大朗读＆加入听写</span>
+            </div>
+            <div id="passage-container" class="passage-words"></div>
+            <div class="magnifier-bar">
+              <div class="mag-left">
+                <span class="mag-tag">浮窗放大</span>
+                <div id="mag-content" class="mag-left"></div>
+              </div>
+              <div class="mag-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="PinyinDemo.speakCurrentWord()">🔊 朗读此词</button>
+                <button type="button" class="btn btn-primary btn-sm" id="mag-dict-btn" onclick="PinyinDemo.toggleCurrentDictation()"></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dict-panel">
+            <div>
+              <div class="dict-head">
+                <h3>选词听写清单</h3>
+                <span class="dict-badge" id="dict-count">0</span>
+              </div>
+              <p class="dict-hint">点选左侧词语加入本课听写单，点击下方按钮自动报听写。</p>
+              <div id="dict-list" class="dict-list"></div>
+            </div>
+            <div class="dict-footer">
+              <button type="button" class="btn btn-primary btn-sm" onclick="PinyinDemo.playDictation()">▶ 开始自动报听写</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="PinyinDemo.clearDictation()">清空清单</button>
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <section class="screenshots">
-        <h2 class="section-title">应用截图</h2>
-        <div class="screenshots-container">
-            <div class="screenshot-item">
-                <img src="images/ipad-screenshot1.jpg" alt="截图1">
-            </div>
-            <div class="screenshot-item">
-                <img src="images/ipad-screenshot2.png" alt="截图2">
-            </div>
-        </div>
+    <section class="block">
+      <div class="section-header">
+        <h2>为什么家长和中文学习者都喜欢拼音相机</h2>
+        <p>把拍照识字、多音字修正、朗读和报听写收敛成最简单、无打扰的 10 秒体验。</p>
+      </div>
+      <div class="features-grid">
+        <article class="card">
+          <div class="card-icon">📸</div>
+          <h3>简繁课本一拍即识</h3>
+          <p>基于 Apple Vision 本地文字识别，支持文件扫描自动裁边、直接拍照与相册导入，拍完即看拼音。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🎯</div>
+          <h3>课本多音字智能修正</h3>
+          <p>内置常见小学课本词汇多音字纠偏（如“银行 yínháng”“长大 zhǎngdà”），减少读音错误。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">✍️</div>
+          <h3>浮窗朗读＋选词听写</h3>
+          <p>单指轻点任意一行放大查看并按阅读顺序全文朗读；滑动选词秒生成听写清单，家长更省心。</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🔒</div>
+          <h3>离线零广告・买断共享</h3>
+          <p>图片识别全部在设备本地完成，不上传作业隐私；零广告无订阅，一次买断支持最多 6 人共享。</p>
+        </article>
+      </div>
     </section>
 
-    <section class="how-it-works">
-        <h2 class="section-title">使用方法</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-number">1</div>
-                <div class="step-content">
-                    <h3>拍摄或导入图片</h3>
-                    <p>使用相机拍摄课本、文件，或从相册选择已有图片</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">2</div>
-                <div class="step-content">
-                    <h3>自动识别标注</h3>
-                    <p>应用自动识别文字并添加拼音标注，完全在设备本地处理</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-number">3</div>
-                <div class="step-content">
-                    <h3>保存分享</h3>
-                    <p>将标注好的图片保存到相册，随时查看学习</p>
-                </div>
-            </div>
-        </div>
+    <section class="block">
+      <div class="section-header">
+        <h2>v2.2 真机应用截图</h2>
+        <p>同时适配 iPhone 与 iPad，密集课本文字与听写练习都能看得清、用得顺。</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="shot-card">
+          <img src="2.2/images/iphone-reading-overlay.jpg" alt="拼音相机课文标注与阅读浮窗截图" loading="lazy" />
+          <figcaption>拍照自动标拼音，点按开启放大阅读浮窗与全文朗读</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="2.2/images/iphone-dictation-selection.jpg" alt="拼音相机滑动选词听写截图" loading="lazy" />
+          <figcaption>在识别结果页直接滑动圈词，免打字建立听写列表</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="2.2/images/ipad-dictation-list.jpg" alt="拼音相机 iPad 听写清单截图" loading="lazy" />
+          <figcaption>iPad 听写练习列表，自由调节语速与报词间隔</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section class="privacy-section">
-        <div class="privacy-box">
-            <h3>🔒 隐私优先</h3>
-            <p><span class="highlight">完全离线工作</span> — 所有识别都在您的设备上完成</p>
-            <p><span class="highlight">不上传任何数据</span> — 图片永远不会离开您的设备</p>
-            <p><span class="highlight">无广告无追踪</span> — 干净纯粹的使用体验</p>
+    <section class="block">
+      <div class="cta-banner">
+        <div>
+          <h2>给孩子一个干净、专注的中文阅读与听写神器</h2>
+          <p>立即前往 App Store 下载「拼音相机」，¥8 一次性买断永久使用，全家 6 台 iPhone / iPad 共享。</p>
+          <div class="hero-actions" style="justify-content:flex-start">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/apple-store/id6766483875?pt=128866986&amp;ct=pinyin_web_202612&amp;mt=8">前往 App Store 下载</a>
+            <button type="button" class="btn btn-secondary" onclick="PinyinDemo.copyShareLink(this)">复制链接分享到家长群</button>
+          </div>
         </div>
+        <div class="qr-box">
+          <img src="images/qr.png" alt="扫描二维码下载拼音相机" />
+          <span>iPhone / iPad 扫码下载</span>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <footer class="footer">
-        <div class="footer-links">
-            <a href="support.html">技术支持</a>
-            <a href="privacy.html">隐私政策</a>
-        </div>
-        <p>&copy; 2026 拼音相机. All rights reserved.</p>
-    </footer>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="2.2/marketing.html">2.2 详细功能说明</a>
+        <a href="support.html">技术支持</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="marketing-hk.html">繁體中文</a>
+        <a href="en.html">English</a>
+      </div>
+      <p>&copy; 2026 拼音相机 (Pinyin Camera) · Bobby Nie. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="promo.js"></script>
 </body>
 </html>
